@@ -77,3 +77,19 @@ def format_student(rec: dict) -> str:
                 ''.join([x[0].upper() + '.'  for x in rec['fio'].strip().split()[1:]]) 
     return f'{initials} ({rec['group']}), {student_age(rec)}, GPA {rec['gpa']:.2f}'
 
+
+
+if __name__ == "__main__":
+    student = make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)
+    print("Создан студент", student)
+
+    print("Форматирование:", format_student(student))
+
+    print("Возраст:", student_age(student))
+
+    print("Пробуем создать студента с GPA=7:")
+    try:
+        make_student("Петров Пётр Петрович", "2006-07-25", "БИВТ-26-6-7", 7)
+    except ValueError as e:
+        print(f"Ожидаемая ошибка: {e}")
+

@@ -33,3 +33,23 @@ def students_from_json(path: str | Path) -> list[dict]:
             raise ValueError(f'Ошибка в записи №{i + 1}: {e}')
     return checked_students
 
+
+if __name__=="__main__":
+    input_file = "data/lab08/students_input.json"
+    bad_file = "data/lab08/students_bad.json"
+    output_file = "data/lab08/students_output.json"
+
+    print(f"1) Чтение из {input_file} и сохранение в {output_file}:")
+    try:
+        students_list = students_from_json(input_file)
+        print(f"Успешно загружено записей: {len(students_list)}")
+        students_to_json(students_list, output_file)
+    except Exception as e:
+        print(f"Ошибка: {e}")
+
+    print(f"2) Попытка загрузить файл {bad_file} с битыми записями:")
+    try:
+        students_from_json(bad_file)
+    except ValueError as e:
+        print(f"Ошибка: {e}")
+
