@@ -1,3 +1,6 @@
+from datetime import date
+STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
+
 def make_student(fio: str, birthdate: str, group: str, gpa: int | float) -> dict:
     '''
     Создание записи после проверки корректности данных,
