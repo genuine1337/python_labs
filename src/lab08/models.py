@@ -24,7 +24,7 @@ def validate_student(rec: dict) -> None:
     Валидация записи о студенте.
     '''
     if type(rec) != dict: raise ValueError('Запись должна быть словарём')
-    if set(rec) != set(("fio", "birthdate", "group", "gpa")): raise ValueError('Неверный набор параметров')
+    if set(rec) != set(STUDENT_FIELDS): raise ValueError('Неверный набор параметров')
     if type(rec['birthdate']) != str: raise ValueError('Неверный формат даты рождения')
     try:
         b = date.fromisoformat(rec['birthdate'])
@@ -46,7 +46,7 @@ def student_age(rec: dict, today=None) -> int:
         today_date = date.fromisoformat(today)
     else:
         today_date = date.today()
-    if today_date < b: raise ValueError('Невозможно вычислить возраст на дату раньше даты рождения')
+    if today_date < b: raise ValueError('Человек ещё не родился')
     if today_date.month < b.month: return today_date.year - b.year - 1
     if today_date.month == b.month and today_date.day < b.day: return today_date.year - b.year - 1
     return today_date.year - b.year
