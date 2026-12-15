@@ -1,4 +1,5 @@
 from collections import deque
+from typing import Any
 
 def stack_push(st: list, item) -> None:
     '''
